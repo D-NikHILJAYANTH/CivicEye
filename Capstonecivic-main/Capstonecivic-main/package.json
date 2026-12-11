@@ -1,0 +1,13 @@
+{
+  "name": "civiceye-plus",
+  "version": "1.0.0",
+  "scripts": {
+    "frontend": "npm run dev --prefix frontend",
+    "backend": "venv\\Scripts\\python.exe -m uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload",
+    "dev": "concurrently \"npm run frontend\" \"npm run backend\"",
+    "start": "npm run dev"
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
