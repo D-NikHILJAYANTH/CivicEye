@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms & Conditions | CivicEye+</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #030303;
+            --bg-card: rgba(24, 24, 27, 0.4);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-primary: #f4f4f5;
+            --text-secondary: #a1a1aa;
+            --text-muted: #52525b;
+            --accent-blue: #3b82f6;
+            --accent-blue-glow: rgba(59, 130, 246, 0.15);
+            --accent-orange: #f97316;
+            --accent-orange-glow: rgba(249, 115, 22, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.03) 0%, transparent 45%);
+            background-attachment: fixed;
+        }
+
+        /* Scrollbar customization */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(59, 130, 246, 0.3);
+        }
+
+        /* Top Header Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            backdrop-filter: blur(16px);
+            background-color: rgba(3, 3, 3, 0.7);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 100;
+            padding: 0 40px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .logo-icon {
+            padding: 10px;
+            background: var(--accent-blue);
+            border-radius: 12px;
+            box-shadow: 0 0 20px -5px var(--accent-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: transform 0.3s;
+        }
+
+        .logo-container:hover .logo-icon {
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+        }
+
+        .logo-subtext {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot-pulse {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--accent-blue);
+            animation: pulse 2s infinite;
+        }
+
+        .dot-label {
+            font-size: 8px;
+            font-weight: 800;
+            color: var(--accent-blue);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.9);
+                opacity: 0.6;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(0.9);
+                opacity: 0.6;
+            }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
+        }
+
+        /* Main layout */
+        main {
+            flex: 1;
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+
+        /* Hero Header Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 0.6s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 2.75rem;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #fff 0%, #a1a1aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            margin-bottom: 24px;
+        }
+
+        .meta-badge {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            background-color: var(--accent-blue-glow);
+            color: var(--accent-blue);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 6px 14px;
+            border-radius: 30px;
+            letter-spacing: 0.05em;
+        }
+
+        /* Alert disclaimer */
+        .disclaimer-banner {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background-color: var(--accent-orange-glow);
+            border-left: 4px solid var(--accent-orange);
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 50px;
+            border-top: 1px solid rgba(249, 115, 22, 0.1);
+            border-right: 1px solid rgba(249, 115, 22, 0.1);
+            border-bottom: 1px solid rgba(249, 115, 22, 0.1);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .disclaimer-icon {
+            color: var(--accent-orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .disclaimer-text {
+            color: #fdba74;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            font-weight: 600;
+            letter-spacing: 0.015em;
+        }
+
+        /* Terms List / Cards styling */
+        .sections-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .section-card {
+            background-color: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 32px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            gap: 24px;
+            animation: fadeInUp 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .section-card:hover {
+            border-color: rgba(59, 130, 246, 0.2);
+            background-color: rgba(24, 24, 27, 0.5);
+            box-shadow: 0 12px 40px -15px rgba(0, 0, 0, 0.7), 0 0 20px rgba(59, 130, 246, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .section-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--accent-blue);
+            background: var(--accent-blue-glow);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.1);
+        }
+
+        .section-content {
+            flex-grow: 1;
+        }
+
+        .section-content h2 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            margin-bottom: 14px;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-content p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+
+        .section-content ul {
+            list-style: none;
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-content li {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.6;
+            font-weight: 500;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .section-content li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--accent-blue);
+            box-shadow: 0 0 6px var(--accent-blue);
+        }
+
+        /* Contact Details Custom Layout */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .contact-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+        }
+
+        .contact-value {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        a.contact-value:hover {
+            color: var(--accent-blue);
+        }
+
+        /* Animation delays */
+        .section-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .section-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .section-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .section-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .section-card:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        .section-card:nth-child(6) {
+            animation-delay: 0.6s;
+        }
+
+        .section-card:nth-child(7) {
+            animation-delay: 0.7s;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 30px 40px;
+            text-align: center;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            margin-top: auto;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 0 20px;
+            }
+
+            .section-card {
+                flex-direction: column;
+                gap: 16px;
+                padding: 24px;
+            }
+
+            .section-num {
+                width: 36px;
+                height: 36px;
+                font-size: 0.95rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .disclaimer-banner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <a href="/"
+            onclick="if (document.referrer && window.history.length > 1) { window.history.back(); return false; }"
+            class="logo-container">
+            <div class="logo-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M20 13c0 5-3.5 7.5-7.66 9.7a1 1 0 0 1-.68 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 .76-.97l8-2a1 1 0 0 1 .48 0l8 2A1 1 0 0 1 20 6z" />
+                </svg>
+            </div>
+            <div>
+                <span class="logo-text">CIVICEYE+</span>
+                <div class="logo-subtext">
+                    <span class="dot-pulse"></span>
+                    <span class="dot-label">Live Terminal</span>
+                </div>
+            </div>
+        </a>
+        <a href="/"
+            onclick="if (document.referrer && window.history.length > 1) { window.history.back(); return false; }"
+            class="back-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
+            </svg>
+            Back
+        </a>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>Terms & Conditions</h1>
+            <p>By using Civic Eye+, you agree to the following terms.</p>
+            <span class="meta-badge">EFFECTIVE: JUNE 25, 2026</span>
+        </div>
+
+        <!-- Disclaimer Banner -->
+        <div class="disclaimer-banner">
+            <div class="disclaimer-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+            </div>
+            <div class="disclaimer-text">
+                This platform uses AI-assisted monitoring. Results may not always be accurate — do not make critical
+                decisions based solely on system outputs. Authorized use only.
+            </div>
+        </div>
+
+        <!-- Terms list -->
+        <div class="sections-list">
+
+            <!-- Section 1 -->
+            <div class="section-card">
+                <div class="section-num">01</div>
+                <div class="section-content">
+                    <h2>About the Platform</h2>
+                    <p>Civic Eye+ is an AI-powered urban infrastructure monitoring system offering live CCTV streams,
+                        volumetric image analysis, satellite logic, neural dashboards, risk archives, and real-time
+                        civic reporting. The platform is intended exclusively for authorized civic personnel and
+                        municipal administrators.</p>
+                </div>
+            </div>
+
+            <!-- Section 2 -->
+            <div class="section-card">
+                <div class="section-num">02</div>
+                <div class="section-content">
+                    <h2>Acceptable Use</h2>
+                    <ul>
+                        <li>Use the platform only for legitimate urban governance and civic monitoring purposes.</li>
+                        <li>Do not submit false reports, manipulated images, or fabricated scan data.</li>
+                        <li>Do not use CCTV or video feeds to track, harass, or profile private individuals.</li>
+                        <li>Do not attempt to access data or features beyond your assigned permission level.</li>
+                        <li>Do not redistribute, sell, or commercially exploit any data obtained from the platform.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 3 -->
+            <div class="section-card">
+                <div class="section-num">03</div>
+                <div class="section-content">
+                    <h2>AI Accuracy & Limitations</h2>
+                    <p>All AI-generated outputs — including neural risk scores, video detections, volumetric
+                        assessments, and satellite analysis — are probabilistic and may contain errors. Outputs must be
+                        reviewed by a qualified administrator before being used to inform any enforcement, policy, or
+                        infrastructure decision. The platform does not guarantee uninterrupted service or 100% detection
+                        accuracy.</p>
+                </div>
+            </div>
+
+            <!-- Section 4 -->
+            <div class="section-card">
+                <div class="section-num">04</div>
+                <div class="section-content">
+                    <h2>Data & Privacy</h2>
+                    <ul>
+                        <li>All data is encrypted in transit and at rest. Access is role-controlled and fully audited.
+                        </li>
+                        <li>Video feeds and uploaded images may be stored for analysis and model improvement.</li>
+                        <li>Incidentally captured individuals are subject to automatic anonymization where feasible.
+                        </li>
+                        <li>Data is not shared with third parties except under legal obligation or formal inter-agency
+                            agreements.</li>
+                        <li>The platform complies with India's Digital Personal Data Protection Act, 2023.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 5 -->
+            <div class="section-card">
+                <div class="section-num">05</div>
+                <div class="section-content">
+                    <h2>Limitation of Liability</h2>
+                    <p>Civic Eye+ and its development team are not liable for damages arising from AI inaccuracies,
+                        service interruptions, unauthorized access due to user negligence, or decisions made on the
+                        basis of platform outputs. Use of this platform is at the user's own discretion and risk.</p>
+                </div>
+            </div>
+
+            <!-- Section 6 -->
+            <div class="section-card">
+                <div class="section-num">06</div>
+                <div class="section-content">
+                    <h2>Governing Law & Changes</h2>
+                    <p>These terms are governed by the laws of India. We reserve the right to update these terms at any
+                        time. Continued use of the platform after any update constitutes acceptance of the revised
+                        terms.</p>
+                </div>
+            </div>
+
+            <!-- Section 7 -->
+            <div class="section-card">
+                <div class="section-num">07</div>
+                <div class="section-content">
+                    <h2>Contact</h2>
+                    <div class="contact-grid">
+                        <div class="contact-card">
+                            <span class="contact-label">Email</span>
+                            <a href="mailto:akhilvemula08@gmail.com" class="contact-value">akhilvemula08@gmail.com</a>
+                        </div>
+                        <div class="contact-card">
+                            <span class="contact-label">Helpline</span>
+                            <a href="tel:+917075407752" class="contact-value">+91 7075407752</a>
+                        </div>
+                        <div class="contact-card">
+                            <span class="contact-label">Location</span>
+                            <span class="contact-value">Vijayawada, India</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2026 Civic Eye+. All rights reserved.
+    </footer>
+
+</body>
+
+</html>
